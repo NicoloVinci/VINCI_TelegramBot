@@ -8,18 +8,27 @@ import org.telegram.telegrambots.meta.exceptions.TelegramApiException;
 import org.telegram.telegrambots.meta.generics.TelegramClient;
 
 public class MyAmazingBot implements LongPollingSingleThreadUpdateConsumer {
-    private TelegramClient telegramClient = new OkHttpTelegramClient("9105591680:AAEuSGpDXHU6Jg_o9SzWWnzvnS9XQmn-ZtM");
+    private final TelegramClient telegramClient;
+
+    public MyAmazingBot(String botToken) {
+        telegramClient = new OkHttpTelegramClient(botToken);
+    }
 
     @Override
     public void consume(Update update) {
         // We check if the update has a message and the message has text
         if (update.hasMessage() && update.getMessage().hasText()) {
-            // Create your send message object
-            SendMessage sendMessage = new SendMessage(String.valueOf(update.getMessage().getChatId()),
-                    update.getMessage().getText());
+            // Set variables
+            String message_text = update.getMessage().getText();
+            long chat_id = update.getMessage().getChatId();
+
+            SendMessage message = SendMessage // Create a message object
+                    .builder()
+                    .chatId(chat_id)
+                    .text(message_text)
+                    .build();
             try {
-                // Execute it
-                telegramClient.execute(sendMessage);
+                telegramClient.execute(message); // Sending our message object to user
             } catch (TelegramApiException e) {
                 e.printStackTrace();
             }

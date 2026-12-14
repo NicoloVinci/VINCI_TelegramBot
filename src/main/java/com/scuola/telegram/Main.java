@@ -3,13 +3,13 @@ package com.scuola.telegram;
 import com.scuola.telegram.bot.MyAmazingBot;
 import org.telegram.telegrambots.longpolling.TelegramBotsLongPollingApplication;
 
-public class Main {
-    public static void main(String[] args) {
-        String botToken = "9105591680:AAEuSGpDXHU6Jg_o9SzWWnzvnS9XQmn-ZtM"; // Replace with your bot token using BotFather from Telegram
 
+public class Main {
+    static void main() {
+        String botToken = System.getenv("BOT_TOKEN");
         try (TelegramBotsLongPollingApplication botsApplication = new TelegramBotsLongPollingApplication()) {
-            botsApplication.registerBot(botToken, new MyAmazingBot());
-            System.out.println("Bot avviato!");
+            botsApplication.registerBot(botToken, new MyAmazingBot(botToken));
+            System.out.println("MyAmazingBot successfully started!");
             Thread.currentThread().join();
         } catch (Exception e) {
             e.printStackTrace();
