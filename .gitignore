@@ -1,0 +1,20 @@
+# Default ignored files
+/shelf/
+# Markdown personal settings
+/markdown.xml
+# Editor-based HTTP Client requests
+/httpRequests/
+# Ignored default folder with query files
+/queries/
+# Datasource local storage ignored files
+/dataSources/
+/dataSources.local.xml
+
+# File di configurazione con segreti locali
+.env
+.env.local
+
+# Cartelle di build e IDE
+target/
+.idea/
+*.iml
