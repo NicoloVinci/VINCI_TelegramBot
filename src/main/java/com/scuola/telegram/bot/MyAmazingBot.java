@@ -1,4 +1,4 @@
-package org.example;
+package com.scuola.telegram.bot;
 
 import org.telegram.telegrambots.client.okhttp.OkHttpTelegramClient;
 import org.telegram.telegrambots.longpolling.util.LongPollingSingleThreadUpdateConsumer;
@@ -8,7 +8,7 @@ import org.telegram.telegrambots.meta.exceptions.TelegramApiException;
 import org.telegram.telegrambots.meta.generics.TelegramClient;
 
 public class MyAmazingBot implements LongPollingSingleThreadUpdateConsumer {
-    private TelegramClient telegramClient = new OkHttpTelegramClient("8886419161:AAGpW41x442w1JZtYN2N-nCWHYCGv-LHsuY");
+    private TelegramClient telegramClient = new OkHttpTelegramClient("9105591680:AAEuSGpDXHU6Jg_o9SzWWnzvnS9XQmn-ZtM");
 
     @Override
     public void consume(Update update) {
